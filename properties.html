@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Properties — Skyline Property Management</title>
+  <meta name="description" content="Available properties to rent across Canary Wharf, Wapping, Stratford and East London. Studios to 3 bedrooms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --navy:#0B1F3A; --navy-2:#122848; --navy-3:#1A3560; --navy-4:#243F72;
+      --gold:#C9A84C; --gold-dim:#A8882E; --white:#F8F9FC; --smoke:#E4E7EF;
+      --border:#DDE1EC; --mid:#6B7280; --dark:#1F2937; --green:#16A34A;
+      --display:'DM Mono','Courier New',monospace;
+      --body:'Instrument Sans',system-ui,-apple-system,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--white);color:var(--dark);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+    p{color:var(--mid);line-height:1.7;}
+    img{display:block;max-width:100%;}
+    .container{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+    nav{position:fixed;inset:0 0 auto 0;z-index:200;padding:14px 0;background:rgba(11,31,58,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.15);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-family:var(--display);font-weight:500;font-size:1.3rem;letter-spacing:0.04em;color:var(--white);}
+    .logo span{color:var(--gold);}
+    .nav-links{display:flex;align-items:center;gap:32px;}
+    .nav-links a{font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgba(248,249,252,0.6);transition:color 0.2s;}
+    .nav-links a:hover{color:var(--white);}
+    .nav-links a.active{color:var(--gold);}
+    .btn-nav{font-family:var(--display);font-weight:500;font-size:0.88rem;letter-spacing:0.06em;background:var(--gold);color:var(--navy);padding:10px 22px;transition:background 0.2s;}
+    .btn-nav:hover{background:var(--gold-dim);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+    .hamburger span{width:22px;height:2px;background:var(--white);display:block;}
+    @media(max-width:860px){
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:24px 32px;gap:20px;border-top:1px solid var(--navy-3);}
+      .nav-links.open{display:flex;}
+      .hamburger{display:flex;}
+    }
+
+    .page-hero{padding:130px 0 56px;background:var(--navy);border-bottom:1px solid rgba(201,168,76,0.15);}
+    .label{font-family:var(--display);font-size:0.68rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;}
+    .page-title{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,6vw,5rem);color:var(--white);line-height:1.0;letter-spacing:-0.01em;}
+    .page-title em{font-style:normal;color:var(--gold);}
+
+    /* FILTER BAR */
+    .filter-bar{background:var(--white);border-bottom:1px solid var(--border);padding:20px 0;position:sticky;top:56px;z-index:50;}
+    .filter-inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+    .filter-label{font-family:var(--display);font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--mid);margin-right:6px;}
+    .filter-btn{font-family:var(--body);font-size:0.75rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;padding:8px 16px;border:1px solid var(--border);color:var(--mid);background:transparent;cursor:pointer;transition:all 0.2s;}
+    .filter-btn:hover,.filter-btn.active{background:var(--navy);color:var(--white);border-color:var(--navy);}
+    .filter-count{font-family:var(--display);font-size:0.72rem;color:var(--mid);margin-left:auto;}
+
+    /* PROPERTY GRID */
+    .properties-section{padding:48px 0 96px;}
+    .property-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);}
+    .property-card{background:var(--white);transition:background 0.2s;}
+    .property-card:hover{background:#F5F7FB;}
+    .property-img{height:220px;overflow:hidden;background:var(--smoke);position:relative;}
+    .property-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+    .property-card:hover .property-img img{transform:scale(1.03);}
+    .property-img-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:500;font-size:1.4rem;color:var(--border);letter-spacing:0.06em;}
+    .prop-badge{position:absolute;top:12px;left:12px;font-family:var(--display);font-size:0.62rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;}
+    .badge-available{background:var(--gold);color:var(--navy);}
+    .badge-soon{background:var(--navy);color:var(--white);}
+    .badge-let{background:var(--smoke);color:var(--mid);}
+    .property-info{padding:22px 22px 26px;}
+    .prop-price{font-family:var(--display);font-weight:500;font-size:1.5rem;color:var(--dark);line-height:1;letter-spacing:-0.01em;}
+    .prop-price span{font-family:var(--body);font-size:0.76rem;color:var(--mid);font-weight:400;}
+    .prop-addr{font-size:0.83rem;color:var(--mid);margin:5px 0 12px;}
+    .prop-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px;}
+    .prop-tag{font-family:var(--display);font-size:0.6rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);background:var(--smoke);padding:4px 8px;}
+    .prop-cta{font-family:var(--display);font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--navy);border-bottom:1px solid var(--border);padding-bottom:1px;transition:color 0.2s,border-color 0.2s;}
+    .property-card:hover .prop-cta{color:var(--gold);border-color:var(--gold);}
+
+    /* REGISTER CTA */
+    .register-band{background:var(--navy);padding:72px 0;margin-top:48px;}
+    .reg-inner{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;}
+    .register-band h2{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--white);line-height:1.0;}
+    .register-band h2 em{font-style:normal;color:var(--gold);}
+    .register-band p{color:rgba(248,249,252,0.5);max-width:380px;margin-top:8px;}
+    .btn-gold{font-family:var(--display);font-weight:500;font-size:0.95rem;letter-spacing:0.06em;text-transform:uppercase;background:var(--gold);color:var(--navy);padding:14px 36px;white-space:nowrap;transition:background 0.2s;display:inline-block;}
+    .btn-gold:hover{background:var(--gold-dim);}
+
+    footer{background:#07162A;padding:60px 0 26px;border-top:1px solid var(--navy-3);}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid var(--navy-3);margin-bottom:20px;}
+    .footer-logo{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--white);margin-bottom:10px;}
+    .footer-logo span{color:var(--gold);}
+    .footer-desc{font-size:0.82rem;color:rgba(248,249,252,0.3);max-width:240px;}
+    .footer-col h5{font-family:var(--display);font-size:0.62rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,249,252,0.3);margin-bottom:14px;}
+    .footer-col a{display:block;font-size:0.84rem;color:rgba(248,249,252,0.5);margin-bottom:9px;transition:color 0.2s;}
+    .footer-col a:hover{color:var(--gold);}
+    .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+    .footer-bottom p{font-size:0.74rem;color:rgba(248,249,252,0.18);}
+    .footer-bottom a{color:rgba(248,249,252,0.35);transition:color 0.2s;}
+    .footer-bottom a:hover{color:var(--gold);}
+
+    @media(max-width:900px){.property-grid{grid-template-columns:1fr 1fr;}}
+    @media(max-width:600px){
+      .container{padding:0 20px;}
+      .property-grid{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:400px){.footer-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">SKYLINE<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="landlords.html">Landlords</a>
+        <a href="tenants.html">Tenants</a>
+        <a href="properties.html" class="active">Properties</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="landlords.html" class="btn-nav">Landlord Enquiry</a>
+      </div>
+      <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="label">Available Properties</span>
+      <h1 class="page-title">Find your<br><em>next home.</em></h1>
+      <p style="max-width:500px;margin-top:16px;font-size:1rem;color:rgba(248,249,252,0.6);">Studios, one, two and three bedroom apartments across Canary Wharf, Wapping, Stratford and East London.</p>
+    </div>
+  </section>
+
+  <!-- FILTER -->
+  <div class="filter-bar">
+    <div class="container">
+      <div class="filter-inner">
+        <span class="filter-label">Filter:</span>
+        <button class="filter-btn active" onclick="filterProps('all',this)">All</button>
+        <button class="filter-btn" onclick="filterProps('studio',this)">Studio</button>
+        <button class="filter-btn" onclick="filterProps('1bed',this)">1 Bed</button>
+        <button class="filter-btn" onclick="filterProps('2bed',this)">2 Bed</button>
+        <button class="filter-btn" onclick="filterProps('3bed',this)">3 Bed</button>
+        <span class="filter-count" id="filterCount">Showing 9 properties</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROPERTIES -->
+  <section class="properties-section">
+    <div class="container">
+      <div class="property-grid" id="propGrid">
+
+        <div class="property-card" data-type="2bed">
+          <div class="property-img">
+            <div class="property-img-fb" aria-hidden="true">E14</div>
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&auto=format&fit=crop&q=80" alt="Harbour Quay apartment" onerror="this.style.display='none'" loading="lazy" />
+            <span class="prop-badge badge-available">Available Now</span>
+          </div>
+          <div class="property-info">
+            <div class="prop-price">£2,600 <span>/ month</span></div>
+            <div class="prop-addr">Harbour Quay, Canary Wharf, E14</div>
+            <div class="prop-tags"><span class="prop-tag">2 Bed</span><span class="prop-tag">2 Bath</span><span class="prop-tag">Concierge</span><span class="prop-tag">Parking</span><span class="prop-tag">Balcony</span></div>
+            <a href="contact.html" class="prop-cta">Book a Viewing →</a>
+          </div>
+        </div>
+
+        <div class="property-card" data-type="1bed">
+          <div class="property-img">
+            <div class="property-img-fb" aria-hidden="true">E1W</div>
+            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&auto=format&fit=crop&q=80" alt="Wapping apartment" onerror="this.style.display='none'" loading="lazy" />
+            <span class="prop-badge badge-available">Available Now</span>
+          </div>
+          <div class="property-info">
+            <div class="prop-price">£2,050 <span>/ month</span></div>
+            <div class="prop-addr">Wapping High Street, E1W</div>
+            <div class="prop-tags"><span class="prop-tag">1 Bed</span><span class="prop-tag">1 Bath</span><span class="prop-tag">River Views</span><span class="prop-tag">Period Building</span></div>
+            <a href="contact.html" class="prop-cta">Book a Viewing →</a>
+          </div>
+        </div>
+
+        <div class="property-card" data-type="1bed">
+          <div class="property-img">
+            <div class="property-img-fb" aria-hidden="true">E15</div>
+            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&auto=format&fit=crop&q=80" alt="Stratford apartment" onerror="this.style.display='none'" loading="lazy" />
+            <span class="prop-badge badge-soon">Available 1 Jul</span>
+          </div>
+          <div class="property-info">
+            <div class="prop-price">£1,750 <span>/ month</span></div>
+            <div class="prop-addr">Olympic Village, Stratford, E15</div>
+            <div class="prop-tags"><span class="prop-tag">1 Bed</span><span class="prop-tag">1 Bath</span><span class="prop-tag">Gym</span><span class="prop-tag">Roof Terrace</span></div>
+            <a href="contact.html" class="prop-cta">Register Interest →</a>
+          </div>
+        </div>
+
+        <div class="property-card" data-type="3bed">
+          <div class="property-img">
+            <div class="property-img-fb" aria-hidden="true">E14</div>
+            <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&auto=format&fit=crop&q=80" alt="Millharbour apartment" onerror="this.style.display='none'" loading="lazy" />
+            <span class="prop-badge badge-available">Available Now</span>
+          </div>
+          <div class="property-info">
+            <div class="prop-price">£3,400 <span>/ month</span></div>
+            <div class="prop-addr">Millharbour, Isle of Dogs, E14</div>
+            <div class="prop-tags"><span class="prop-tag">3 Bed</span><span class="prop-tag">2 Bath</span><span class="prop-tag">Parking x2</span><span class="prop-tag">Concierge</span></div>
+            <a href="contact.html" class="prop-cta">Book a Viewing →</a>
+          </div>
+        </div>
+
+        <div class="property-card" data-type="studio">
+          <div class="property-img">
+            <div class="property-img-fb" aria-hidden="true">E14</div>
+            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&auto=format&fit=crop&q=80" alt="Studio apartment" onerror="this.style.display='none'" loading="lazy" />
+            <span class="prop-badge badge-available">Available Now</span>
+          </div>
+          <div class="property-info">
+            <div class="prop-price">£1,550 <span>/ month</span></div>
+            <div class="prop-addr">Canary Riverside, Canary Wharf, E14</div>
+            <div class="prop-tags"><span class="prop-tag">Studio</span><span class="prop-tag">1 Bath</span><span class="prop-tag">Gym</span><span class="prop-tag">Concierge</span></div>
+            <a href="contact.html" class="prop-cta">Book a Viewing →</a>
+          </div>
+        </div>
+
+        <div class="property-card" data-type="2bed">
+          <div class="property-img">
+            <div class="property-img-fb" aria-hidden="true">E14</div>
+            <img src="https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=600&auto=format&fit=crop&q=80" alt="Limehouse Basin apartment" onerror="this.style.display='none'" loading="lazy" />
+            <span class="prop-badge badge-soon">Available 15 Jun</span>
+          </div>
+          <div class="property-info">
+            <div class="prop-price">£2,300 <span>/ month</span></div>
+            <div class="prop-addr">Limehouse Basin, Limehouse, E14</div>
+            <div class="prop-tags"><span class="prop-tag">2 Bed</span><span class="prop-tag">1 Bath</span><span class="prop-tag">Marina Views</span><span class="prop-tag">Parking</span></div>
+            <a href="contact.html" class="prop-cta">Register Interest →</a>
+          </div>
+        </div>
+
+        <div class="property-card" data-type="1bed">
+          <div class="property-img">
+            <div class="property-img-fb" aria-hidden="true">E15</div>
+            <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=600&auto=format&fit=crop&q=80" alt="Stratford High Street apartment" onerror="this.style.display='none'" loading="lazy" />
+            <span class="prop-badge badge-available">Available Now</span>
+          </div>
+          <div class="property-info">
+            <div class="prop-price">£1,650 <span>/ month</span></div>
+            <div class="prop-addr">Stratford High Street, Stratford, E15</div>
+            <div class="prop-tags"><span class="prop-tag">1 Bed</span><span class="prop-tag">1 Bath</span><span class="prop-tag">Balcony</span></div>
+            <a href="contact.html" class="prop-cta">Book a Viewing →</a>
+          </div>
+        </div>
+
+        <div class="property-card" data-type="2bed">
+          <div class="property-img">
+            <div class="property-img-fb" aria-hidden="true">E1W</div>
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&auto=format&fit=crop&q=80" alt="Wapping Pierhead" onerror="this.style.display='none'" loading="lazy" />
+            <span class="prop-badge badge-available">Available Now</span>
+          </div>
+          <div class="property-info">
+            <div class="prop-price">£2,800 <span>/ month</span></div>
+            <div class="prop-addr">Wapping Pierhead, Wapping, E1W</div>
+            <div class="prop-tags"><span class="prop-tag">2 Bed</span><span class="prop-tag">2 Bath</span><span class="prop-tag">Thames Views</span><span class="prop-tag">Parking</span></div>
+            <a href="contact.html" class="prop-cta">Book a Viewing →</a>
+          </div>
+        </div>
+
+        <div class="property-card" data-type="studio">
+          <div class="property-img">
+            <div class="property-img-fb" aria-hidden="true">E14</div>
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&auto=format&fit=crop&q=80" alt="Isle of Dogs studio" onerror="this.style.display='none'" loading="lazy" />
+            <span class="prop-badge badge-soon">Available 1 Jul</span>
+          </div>
+          <div class="property-info">
+            <div class="prop-price">£1,450 <span>/ month</span></div>
+            <div class="prop-addr">Island Row, Isle of Dogs, E14</div>
+            <div class="prop-tags"><span class="prop-tag">Studio</span><span class="prop-tag">1 Bath</span><span class="prop-tag">Furnished</span></div>
+            <a href="contact.html" class="prop-cta">Register Interest →</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="register-band">
+        <div class="reg-inner">
+          <div>
+            <h2>Can't see what<br>you're looking for?</h2>
+            <p>Register your requirements and we'll contact you as soon as a matching property becomes available — often before it's listed publicly.</p>
+          </div>
+          <a href="tenants.html#contact" class="btn-gold">Register Requirements</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">SKYLINE<span>.</span></div>
+          <p class="footer-desc">Residential lettings and property management across Canary Wharf and East London.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <a href="landlords.html">For Landlords</a>
+          <a href="tenants.html">For Tenants</a>
+          <a href="properties.html">Properties</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Areas</h5>
+          <a>Canary Wharf</a>
+          <a>Wapping</a>
+          <a>Stratford</a>
+          <a>Isle of Dogs</a>
+          <a>Limehouse</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a>12 Westferry Circus</a>
+          <a>Canary Wharf, E14 4HD</a>
+          <a href="tel:02012345678">020 1234 5678</a>
+          <a href="mailto:hello@skylinepm.co.uk">hello@skylinepm.co.uk</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Skyline Property Management Ltd. Registered in England & Wales. ARLA Propertymark member.</p>
+        <p>Website by <a href="https://contourdigital.co.uk">Contour Digital</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterProps(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      let visible = 0;
+      document.querySelectorAll('.property-card').forEach(card => {
+        const show = type === 'all' || card.dataset.type === type;
+        card.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      document.getElementById('filterCount').textContent = `Showing ${visible} propert${visible === 1 ? 'y' : 'ies'}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Skyline Property Management</title>
+  <meta name="description" content="Six years managing residential lettings in Canary Wharf and East London. Meet Marcus Obi and the Skyline team." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --navy:#0B1F3A; --navy-2:#122848; --navy-3:#1A3560; --navy-4:#243F72;
+      --gold:#C9A84C; --gold-dim:#A8882E; --white:#F8F9FC; --smoke:#E4E7EF;
+      --border:#DDE1EC; --mid:#6B7280; --dark:#1F2937;
+      --display:'DM Mono','Courier New',monospace;
+      --body:'Instrument Sans',system-ui,-apple-system,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--white);color:var(--dark);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+    p{color:var(--mid);line-height:1.75;}
+    img{display:block;max-width:100%;}
+    .container{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+    nav{position:fixed;inset:0 0 auto 0;z-index:200;padding:14px 0;background:rgba(11,31,58,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.15);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-family:var(--display);font-weight:500;font-size:1.3rem;letter-spacing:0.04em;color:var(--white);}
+    .logo span{color:var(--gold);}
+    .nav-links{display:flex;align-items:center;gap:32px;}
+    .nav-links a{font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgba(248,249,252,0.6);transition:color 0.2s;}
+    .nav-links a:hover{color:var(--white);}
+    .nav-links a.active{color:var(--gold);}
+    .btn-nav{font-family:var(--display);font-weight:500;font-size:0.88rem;letter-spacing:0.06em;background:var(--gold);color:var(--navy);padding:10px 22px;transition:background 0.2s;}
+    .btn-nav:hover{background:var(--gold-dim);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+    .hamburger span{width:22px;height:2px;background:var(--white);display:block;}
+    @media(max-width:860px){
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:24px 32px;gap:20px;border-top:1px solid var(--navy-3);}
+      .nav-links.open{display:flex;}
+      .hamburger{display:flex;}
+    }
+
+    .page-hero{padding:130px 0 72px;background:var(--navy);border-bottom:1px solid rgba(201,168,76,0.15);position:relative;overflow:hidden;}
+    .page-hero-ghost{position:absolute;right:-20px;bottom:-40px;font-family:var(--display);font-weight:500;font-size:clamp(100px,16vw,220px);color:transparent;-webkit-text-stroke:1px rgba(201,168,76,0.06);user-select:none;pointer-events:none;line-height:1;}
+    .label{font-family:var(--display);font-size:0.68rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;}
+    .page-title{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,6vw,5rem);color:var(--white);line-height:1.0;letter-spacing:-0.01em;}
+    .page-title em{font-style:normal;color:var(--gold);}
+    .section{padding:96px 0;}
+    .section-title{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--dark);line-height:1.0;letter-spacing:-0.01em;margin-top:8px;}
+    .section-title em{font-style:normal;color:var(--gold);}
+
+    /* STORY */
+    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .story-img{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--smoke);}
+    .story-img img{width:100%;height:100%;object-fit:cover;}
+    .story-img-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:500;font-size:4rem;color:var(--border);letter-spacing:0.1em;}
+    .story-badge{position:absolute;bottom:24px;right:24px;background:var(--gold);color:var(--navy);padding:16px 20px;text-align:center;}
+    .story-badge strong{font-family:var(--display);font-weight:500;font-size:2rem;display:block;line-height:1;letter-spacing:-0.02em;}
+    .story-badge span{font-family:var(--body);font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;}
+    .story-body p{font-size:0.95rem;margin-bottom:20px;}
+    .story-body p:last-child{margin-bottom:0;}
+    .pull-quote{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--dark);line-height:1.3;border-left:3px solid var(--gold);padding-left:20px;margin:32px 0;letter-spacing:-0.01em;}
+
+    /* TEAM */
+    .team-section{background:var(--navy);padding:96px 0;}
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--navy-3);margin-top:48px;}
+    .team-card{background:var(--navy-2);overflow:hidden;transition:background 0.2s;}
+    .team-card:hover{background:var(--navy-3);}
+    .team-img{aspect-ratio:3/2;overflow:hidden;background:var(--navy-3);position:relative;}
+    .team-img img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 0.4s;}
+    .team-card:hover .team-img img{transform:scale(1.03);}
+    .team-img-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:500;font-size:2.5rem;color:var(--navy-4);letter-spacing:0.06em;}
+    .team-info{padding:28px 28px 32px;}
+    .team-name{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--white);margin-bottom:4px;letter-spacing:-0.01em;}
+    .team-role{font-family:var(--display);font-size:0.62rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:block;}
+    .team-info p{font-size:0.85rem;color:rgba(248,249,252,0.45);}
+
+    /* VALUES */
+    .values-section{background:#F5F7FB;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:96px 0;}
+    .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);margin-top:48px;}
+    .value-card{padding:36px 32px;border-right:1px solid var(--border);transition:background 0.2s;}
+    .value-card:last-child{border-right:none;}
+    .value-card:hover{background:var(--white);}
+    .value-n{font-family:var(--display);font-weight:500;font-size:2.4rem;color:var(--border);line-height:1;margin-bottom:16px;letter-spacing:-0.02em;transition:color 0.2s;}
+    .value-card:hover .value-n{color:var(--gold);}
+    .value-card h4{font-family:var(--body);font-weight:700;font-size:0.92rem;color:var(--dark);margin-bottom:8px;}
+
+    /* CTA */
+    .cta-band{background:var(--navy);padding:80px 0;}
+    .cta-inner{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;}
+    .cta-band h2{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--white);line-height:1.0;}
+    .cta-band h2 em{font-style:normal;color:var(--gold);}
+    .cta-band p{color:rgba(248,249,252,0.5);max-width:380px;margin-top:8px;}
+    .btn-gold{font-family:var(--display);font-weight:500;font-size:0.95rem;letter-spacing:0.06em;text-transform:uppercase;background:var(--gold);color:var(--navy);padding:14px 36px;white-space:nowrap;transition:background 0.2s;display:inline-block;}
+    .btn-gold:hover{background:var(--gold-dim);}
+
+    footer{background:#07162A;padding:60px 0 26px;border-top:1px solid var(--navy-3);}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid var(--navy-3);margin-bottom:20px;}
+    .footer-logo{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--white);margin-bottom:10px;}
+    .footer-logo span{color:var(--gold);}
+    .footer-desc{font-size:0.82rem;color:rgba(248,249,252,0.3);max-width:240px;}
+    .footer-col h5{font-family:var(--display);font-size:0.62rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,249,252,0.3);margin-bottom:14px;}
+    .footer-col a{display:block;font-size:0.84rem;color:rgba(248,249,252,0.5);margin-bottom:9px;transition:color 0.2s;}
+    .footer-col a:hover{color:var(--gold);}
+    .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+    .footer-bottom p{font-size:0.74rem;color:rgba(248,249,252,0.18);}
+    .footer-bottom a{color:rgba(248,249,252,0.35);transition:color 0.2s;}
+    .footer-bottom a:hover{color:var(--gold);}
+
+    @media(max-width:960px){
+      .story-grid{grid-template-columns:1fr;}
+      .story-img{aspect-ratio:16/9;}
+      .team-grid{grid-template-columns:1fr 1fr;}
+      .values-grid{grid-template-columns:1fr;}
+      .value-card{border-right:none;border-bottom:1px solid var(--border);}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:540px){
+      .container{padding:0 20px;}
+      .team-grid{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">SKYLINE<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="landlords.html">Landlords</a>
+        <a href="tenants.html">Tenants</a>
+        <a href="properties.html">Properties</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="landlords.html" class="btn-nav">Landlord Enquiry</a>
+      </div>
+      <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-ghost" aria-hidden="true">SPM</div>
+    <div class="container">
+      <span class="label">About Skyline</span>
+      <h1 class="page-title">Six years.<br><em>One focus.</em></h1>
+      <p style="max-width:520px;margin-top:20px;font-size:1rem;color:rgba(248,249,252,0.6);">We started Skyline in 2020 with one belief: that property management in East London deserved to be done properly. Here's how we got to 140 managed properties.</p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-img">
+          <div class="story-img-fb" aria-hidden="true">SPM</div>
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&auto=format&fit=crop&q=85" alt="Skyline team" onerror="this.style.display='none'" loading="lazy" />
+          <div class="story-badge">
+            <strong>140</strong>
+            <span>Managed<br>Properties</span>
+          </div>
+        </div>
+        <div class="story-body">
+          <span class="label">How We Started</span>
+          <h2 class="section-title">Built for<br><em>East London.</em></h2>
+          <p style="margin-top:20px;">Marcus Obi spent eight years working in property management for larger agencies before founding Skyline in 2020. The decision came from a recurring frustration — landlords and tenants in the Canary Wharf and Docklands area were being managed from call centres by people who had never set foot in the buildings they were responsible for.</p>
+          <div class="pull-quote">"The postcode deserves better than a centralised inbox and a contractor who turns up three weeks later."</div>
+          <p>Skyline opened its Westferry Circus office with six managed properties and a team of two. Growth came through word of mouth — landlords who'd experienced the difference telling other landlords. Six years on, the portfolio stands at 140 properties and the ethos hasn't changed: local knowledge, direct accountability, and a team small enough that everyone knows every address on the list.</p>
+          <p>In 2024, Skyline invested in AI-driven systems to automate the administrative work — enquiry responses, viewing bookings, maintenance triage, and pipeline tracking — freeing the team to focus on the relationships and judgement calls that technology can't replace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-section">
+    <div class="container">
+      <span class="label" style="color:var(--gold);">The Team</span>
+      <h2 class="section-title" style="color:var(--white);">Five people.<br><em>140 properties.</em></h2>
+      <p style="max-width:540px;margin-top:14px;color:rgba(248,249,252,0.5);">We're deliberately small. Every property has a named manager. Everyone on the team has been to every building we manage.</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-img">
+            <div class="team-img-fb" aria-hidden="true">MO</div>
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=85" alt="Marcus Obi" onerror="this.style.display='none'" loading="lazy" />
+          </div>
+          <div class="team-info">
+            <div class="team-name">Marcus Obi</div>
+            <span class="team-role">Founder & Director</span>
+            <p>Eight years in the industry before starting Skyline. Handles landlord relationships, business strategy, and anything that needs a decision. Still does viewings on Saturdays.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-img">
+            <div class="team-img-fb" aria-hidden="true">SC</div>
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop&q=85" alt="Sarah Chen" onerror="this.style.display='none'" loading="lazy" />
+          </div>
+          <div class="team-info">
+            <div class="team-name">Sarah Chen</div>
+            <span class="team-role">Senior Property Manager</span>
+            <p>Manages 80 properties across Canary Wharf and the Isle of Dogs. Tenants describe her as the reason they renew. Has a 4.9-star average on post-tenancy surveys.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-img">
+            <div class="team-img-fb" aria-hidden="true">JT</div>
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&auto=format&fit=crop&q=85" alt="James Tetteh" onerror="this.style.display='none'" loading="lazy" />
+          </div>
+          <div class="team-info">
+            <div class="team-name">James Tetteh</div>
+            <span class="team-role">Property Manager</span>
+            <p>Covers Wapping, Stratford and Limehouse. Joined Skyline in 2022 from a large corporate agency and hasn't looked back. Handles all compliance and certificate renewals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values-section">
+    <div class="container">
+      <span class="label">How We Operate</span>
+      <h2 class="section-title">Three things that<br><em>don't change.</em></h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-n">I.</div>
+          <h4>Local knowledge, direct accountability</h4>
+          <p style="font-size:0.87rem;">We only operate in postcodes we know well. Every team member has physically visited every building we manage. When something goes wrong, you speak to the person responsible — not a call centre.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-n">II.</div>
+          <h4>Proactive, not reactive</h4>
+          <p style="font-size:0.87rem;">We contact landlords before they need to contact us. Compliance deadlines are flagged 90 days ahead. Maintenance issues are caught at inspection before they become complaints. We'd rather prevent problems than manage them.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-n">III.</div>
+          <h4>Honest about what we can do</h4>
+          <p style="font-size:0.87rem;">We don't take on every property that comes our way. If a landlord's expectations aren't realistic, we'll say so. If a tenant isn't suitable, we'll decline. Protecting our standards is how we protect our landlords.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-inner">
+        <div>
+          <h2>Want us to manage<br>your <em>property?</em></h2>
+          <p>Start with a free valuation. We'll visit, give you an honest assessment, and explain exactly what working with us looks like.</p>
+        </div>
+        <a href="landlords.html#enquiry" class="btn-gold">Get a Free Valuation</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">SKYLINE<span>.</span></div>
+          <p class="footer-desc">Residential lettings and property management across Canary Wharf and East London.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <a href="landlords.html">For Landlords</a>
+          <a href="tenants.html">For Tenants</a>
+          <a href="properties.html">Properties</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Areas</h5>
+          <a>Canary Wharf</a>
+          <a>Wapping</a>
+          <a>Stratford</a>
+          <a>Isle of Dogs</a>
+          <a>Limehouse</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a>12 Westferry Circus</a>
+          <a>Canary Wharf, E14 4HD</a>
+          <a href="tel:02012345678">020 1234 5678</a>
+          <a href="mailto:hello@skylinepm.co.uk">hello@skylinepm.co.uk</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Skyline Property Management Ltd. Registered in England & Wales. ARLA Propertymark member.</p>
+        <p>Website by <a href="https://contourdigital.co.uk">Contour Digital</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

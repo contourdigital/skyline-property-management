@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyline Property Management — Canary Wharf & East London</title>
+  <meta name="description" content="Skyline Property Management. 140 properties managed across Canary Wharf and East London. Expert lettings, full management, and tenant services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --navy:    #0B1F3A;
+      --navy-2:  #122848;
+      --navy-3:  #1A3560;
+      --navy-4:  #243F72;
+      --gold:    #C9A84C;
+      --gold-dim:#A8882E;
+      --white:   #F8F9FC;
+      --smoke:   #E4E7EF;
+      --mid:     #6B7280;
+      --dark:    #1F2937;
+      --display: 'DM Mono','Courier New',monospace;
+      --body:    'Instrument Sans',system-ui,-apple-system,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--white);color:var(--dark);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+    p{color:var(--mid);line-height:1.7;}
+    img{display:block;max-width:100%;}
+    .container{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+    /* NAV */
+    nav{position:fixed;inset:0 0 auto 0;z-index:200;padding:14px 0;background:rgba(11,31,58,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.15);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--white);}
+    .logo span{color:var(--gold);}
+    .nav-links{display:flex;align-items:center;gap:32px;}
+    .nav-links a{font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgba(248,249,252,0.6);transition:color 0.2s;}
+    .nav-links a:hover{color:var(--white);}
+    .nav-links a.active{color:var(--gold);}
+    .btn-nav{font-family:var(--display);font-weight:700;font-size:0.95rem;letter-spacing:0.06em;text-transform:uppercase;background:var(--gold);color:var(--navy);padding:10px 22px;transition:background 0.2s;}
+    .btn-nav:hover{background:var(--gold-dim);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+    .hamburger span{width:22px;height:2px;background:var(--white);display:block;}
+    @media(max-width:860px){
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:24px 32px;gap:20px;border-top:1px solid var(--navy-3);}
+      .nav-links.open{display:flex;}
+      .hamburger{display:flex;}
+    }
+
+    /* HERO */
+    .hero{min-height:100svh;background:var(--navy);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:70px;}
+    .hero-bg{position:absolute;inset:0;background:
+      linear-gradient(135deg, rgba(11,31,58,0.95) 45%, rgba(11,31,58,0.7) 100%),
+      url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1800&auto=format&fit=crop&q=85') center/cover no-repeat;}
+    .hero-gold-bar{position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(to bottom, var(--gold), transparent);}
+    .hero-content{position:relative;z-index:2;max-width:720px;padding:80px 0 120px;}
+    .eyebrow{font-size:0.72rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+    .eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);flex-shrink:0;}
+    .hero h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,7vw,6rem);text-transform:uppercase;line-height:0.92;color:var(--white);letter-spacing:-0.01em;}
+    .hero h1 em{font-style:normal;color:var(--gold);}
+    .hero-sub{font-size:1rem;color:rgba(248,249,252,0.65);max-width:480px;margin:24px 0 40px;line-height:1.75;}
+    .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+    .btn-primary{font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:0.06em;text-transform:uppercase;background:var(--gold);color:var(--navy);padding:14px 32px;transition:background 0.2s,transform 0.15s;display:inline-block;}
+    .btn-primary:hover{background:var(--gold-dim);transform:translateY(-2px);}
+    .btn-outline{font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:0.06em;text-transform:uppercase;background:transparent;color:var(--white);border:2px solid rgba(248,249,252,0.3);padding:12px 30px;transition:all 0.2s;display:inline-block;}
+    .btn-outline:hover{border-color:var(--white);}
+
+    /* STATS STRIP — signature element */
+    .stats-strip{background:var(--gold);padding:0;}
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);}
+    .stat-item{padding:28px 32px;border-right:1px solid rgba(11,31,58,0.15);text-align:center;}
+    .stat-item:last-child{border-right:none;}
+    .stat-n{font-family:var(--display);font-weight:900;font-size:2.6rem;color:var(--navy);line-height:1;}
+    .stat-l{font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(11,31,58,0.65);margin-top:4px;}
+
+    /* SERVICES */
+    .section{padding:100px 0;}
+    .label{font-size:0.68rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;}
+    .section-title{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,4vw,3.6rem);text-transform:uppercase;line-height:0.95;color:var(--dark);margin-top:6px;}
+    .section-title em{font-style:normal;color:var(--gold);}
+
+    .services-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--smoke);margin-top:52px;}
+    .service-card{background:var(--white);padding:48px 40px;transition:background 0.2s;}
+    .service-card:hover{background:#F0F3FA;}
+    .service-card.dark{background:var(--navy);}
+    .service-card.dark:hover{background:var(--navy-2);}
+    .service-icon{width:48px;height:48px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.25);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:24px;transition:background 0.2s;}
+    .service-card:hover .service-icon{background:rgba(201,168,76,0.2);}
+    .service-card.dark .service-icon{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.2);}
+    .service-card h3{font-family:var(--display);font-weight:800;font-size:1.8rem;text-transform:uppercase;letter-spacing:0.02em;color:var(--dark);margin-bottom:12px;}
+    .service-card.dark h3{color:var(--white);}
+    .service-card p{font-size:0.9rem;margin-bottom:24px;}
+    .service-card.dark p{color:rgba(248,249,252,0.5);}
+    .service-features{list-style:none;display:flex;flex-direction:column;gap:0;}
+    .service-features li{font-size:0.85rem;color:var(--mid);padding:8px 0;border-bottom:1px solid var(--smoke);display:flex;align-items:center;gap:10px;}
+    .service-card.dark .service-features li{color:rgba(248,249,252,0.45);border-bottom-color:rgba(248,249,252,0.06);}
+    .service-features li::before{content:'—';color:var(--gold);flex-shrink:0;}
+    .btn-service{font-family:var(--display);font-weight:700;font-size:0.9rem;letter-spacing:0.06em;text-transform:uppercase;border:2px solid var(--smoke);color:var(--dark);padding:11px 24px;margin-top:28px;display:inline-block;transition:all 0.2s;}
+    .btn-service:hover{border-color:var(--navy);color:var(--navy);}
+    .service-card.dark .btn-service{border-color:rgba(201,168,76,0.4);color:var(--gold);}
+    .service-card.dark .btn-service:hover{border-color:var(--gold);background:rgba(201,168,76,0.08);}
+
+    /* AUTOMATION SECTION */
+    .automation-section{background:var(--navy);padding:100px 0;}
+    .automation-section .label{color:var(--gold);}
+    .automation-section .section-title{color:var(--white);}
+    .automation-section .section-title em{color:var(--gold);}
+    .automation-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:52px;}
+    .automation-flows{display:flex;flex-direction:column;gap:2px;}
+    .flow-card{background:var(--navy-2);padding:28px 32px;border-left:3px solid transparent;transition:all 0.2s;cursor:default;}
+    .flow-card:hover{background:var(--navy-3);border-left-color:var(--gold);}
+    .flow-header{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+    .flow-num{font-family:var(--display);font-weight:900;font-size:1.2rem;color:var(--gold);flex-shrink:0;}
+    .flow-card h4{font-family:var(--display);font-weight:700;font-size:1.2rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--white);}
+    .flow-card p{font-size:0.87rem;color:rgba(248,249,252,0.45);line-height:1.65;}
+    .flow-tag{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:3px 10px;margin-top:12px;display:inline-block;}
+    .flow-tag.save{background:rgba(201,168,76,0.12);color:var(--gold);}
+    .automation-right{}
+    .automation-right p{color:rgba(248,249,252,0.55);font-size:1rem;max-width:420px;margin-top:20px;line-height:1.8;}
+    .hours-saved{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--navy-3);}
+    .hours-item{background:var(--navy-2);padding:24px 28px;}
+    .hours-n{font-family:var(--display);font-weight:900;font-size:2.4rem;color:var(--gold);line-height:1;}
+    .hours-l{font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(248,249,252,0.4);margin-top:4px;}
+
+    /* PROPERTIES STRIP */
+    .properties-strip{background:var(--smoke);padding:80px 0;border-top:1px solid #DDE1EC;}
+    .props-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:20px;}
+    .btn-link{font-family:var(--display);font-weight:700;font-size:0.9rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--navy);transition:color 0.2s;}
+    .btn-link:hover{color:var(--gold);}
+    .property-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#DDE1EC;}
+    .property-card{background:var(--white);transition:background 0.2s;}
+    .property-card:hover{background:#F0F3FA;}
+    .property-img{height:200px;overflow:hidden;background:#DDE1EC;position:relative;}
+    .property-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+    .property-card:hover .property-img img{transform:scale(1.03);}
+    .property-img-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:2rem;color:#DDE1EC;letter-spacing:0.06em;}
+    .property-badge{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--navy);font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;}
+    .property-info{padding:24px 24px 28px;}
+    .property-price{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--dark);line-height:1;}
+    .property-price span{font-family:var(--body);font-size:0.78rem;color:var(--mid);font-weight:400;}
+    .property-addr{font-size:0.85rem;color:var(--mid);margin:6px 0 14px;}
+    .property-tags{display:flex;gap:6px;flex-wrap:wrap;}
+    .prop-tag{font-size:0.65rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);background:var(--smoke);padding:4px 10px;}
+
+    /* TRUST SECTION */
+    .trust-section{padding:100px 0;}
+    .trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .trust-img{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--smoke);}
+    .trust-img img{width:100%;height:100%;object-fit:cover;}
+    .trust-img-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:5rem;color:#DDE1EC;letter-spacing:0.1em;}
+    .trust-badge{position:absolute;bottom:24px;right:24px;background:var(--gold);color:var(--navy);padding:16px 20px;text-align:center;}
+    .trust-badge strong{font-family:var(--display);font-weight:900;font-size:2rem;display:block;line-height:1;}
+    .trust-badge span{font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+    .trust-points{margin-top:36px;display:flex;flex-direction:column;gap:0;}
+    .trust-point{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--smoke);}
+    .trust-point:first-child{border-top:1px solid var(--smoke);}
+    .tp-icon{width:36px;height:36px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem;transition:background 0.2s;}
+    .trust-point:hover .tp-icon{background:var(--gold);}
+    .tp-text h4{font-size:0.92rem;font-weight:600;color:var(--dark);margin-bottom:3px;}
+    .tp-text p{font-size:0.85rem;}
+
+    /* CTA BAND */
+    .cta-band{background:var(--navy);padding:80px 0;}
+    .cta-inner{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;}
+    .cta-band h2{font-family:var(--display);font-weight:900;font-size:clamp(2rem,4vw,3.4rem);text-transform:uppercase;color:var(--white);line-height:0.95;}
+    .cta-band h2 em{font-style:normal;color:var(--gold);}
+    .cta-band p{color:rgba(248,249,252,0.55);max-width:380px;margin-top:10px;}
+
+    /* FOOTER */
+    footer{background:#07162A;padding:64px 0 28px;border-top:1px solid var(--navy-3);}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid var(--navy-3);margin-bottom:24px;}
+    .footer-logo{font-family:var(--display);font-weight:800;font-size:1.6rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--white);margin-bottom:12px;}
+    .footer-logo span{color:var(--gold);}
+    .footer-desc{font-size:0.85rem;color:rgba(248,249,252,0.35);max-width:240px;}
+    .footer-col h5{font-size:0.68rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(248,249,252,0.35);margin-bottom:16px;}
+    .footer-col a{display:block;font-size:0.85rem;color:rgba(248,249,252,0.5);margin-bottom:10px;transition:color 0.2s;}
+    .footer-col a:hover{color:var(--gold);}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+    .footer-bottom p{font-size:0.76rem;color:rgba(248,249,252,0.2);}
+    .footer-bottom a{color:rgba(248,249,252,0.35);transition:color 0.2s;}
+    .footer-bottom a:hover{color:var(--gold);}
+
+    @media(max-width:900px){
+      .stats-row{grid-template-columns:repeat(2,1fr);}
+      .services-grid{grid-template-columns:1fr;}
+      .automation-grid{grid-template-columns:1fr;}
+      .property-grid{grid-template-columns:1fr 1fr;}
+      .trust-grid{grid-template-columns:1fr;}
+      .trust-img{aspect-ratio:16/9;}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:540px){
+      .container{padding:0 20px;}
+      .stats-row{grid-template-columns:1fr 1fr;}
+      .property-grid{grid-template-columns:1fr;}
+      .hours-saved{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">SKYLINE<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="landlords.html">Landlords</a>
+        <a href="tenants.html">Tenants</a>
+        <a href="properties.html">Properties</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="landlords.html" class="btn-nav">Landlord Enquiry</a>
+      </div>
+      <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-gold-bar"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Canary Wharf & East London</div>
+        <h1>PROPERTY<br>MANAGEMENT<br><em>DONE RIGHT.</em></h1>
+        <p class="hero-sub">Six years managing residential lettings across Docklands and East London. 140 properties. A team that treats your investment like their own.</p>
+        <div class="hero-ctas">
+          <a href="landlords.html" class="btn-primary">I'm a Landlord</a>
+          <a href="properties.html" class="btn-outline">Find a Property</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-n">140</div><div class="stat-l">Properties Managed</div></div>
+      <div class="stat-item"><div class="stat-n">6</div><div class="stat-l">Years Operating</div></div>
+      <div class="stat-item"><div class="stat-n">18</div><div class="stat-l">Avg. Days to Let</div></div>
+      <div class="stat-item"><div class="stat-n">96%</div><div class="stat-l">Occupancy Rate</div></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section">
+    <div class="container">
+      <span class="label">Our Services</span>
+      <h2 class="section-title">EVERYTHING YOUR<br>PROPERTY <em>NEEDS.</em></h2>
+      <div class="services-grid">
+        <div class="service-card dark">
+          <div class="service-icon" style="font-family:var(--display);font-weight:700;font-size:0.7rem;letter-spacing:0.12em;color:var(--gold);">LET</div>
+          <h3>For Landlords</h3>
+          <p>Full management from day one. We handle everything — tenant finding, referencing, rent collection, maintenance, and compliance. You get paid, we do the work.</p>
+          <ul class="service-features">
+            <li>Tenant finding & referencing</li>
+            <li>Rent collection & arrears management</li>
+            <li>24/7 maintenance coordination</li>
+            <li>Full compliance management</li>
+            <li>Monthly statements & reporting</li>
+            <li>Dedicated property manager</li>
+          </ul>
+          <a href="landlords.html" class="btn-service">Landlord Services →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="font-family:var(--display);font-weight:700;font-size:0.7rem;letter-spacing:0.12em;color:var(--gold);">TEN</div>
+          <h3>For Tenants</h3>
+          <p>A letting experience that doesn't feel like a transaction. We match you to properties that suit your needs, handle referencing efficiently, and look after you throughout your tenancy.</p>
+          <ul class="service-features">
+            <li>Fast-track referencing</li>
+            <li>Online maintenance requests</li>
+            <li>24-hour emergency line</li>
+            <li>Regular property inspections</li>
+            <li>Deposit protection guaranteed</li>
+            <li>Renewal & move-out support</li>
+          </ul>
+          <a href="tenants.html" class="btn-service">Tenant Services →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOMATION -->
+  <section class="automation-section">
+    <div class="container">
+      <span class="label">How We Work</span>
+      <h2 class="section-title">TECHNOLOGY THAT<br>WORKS <em>FOR YOU.</em></h2>
+      <div class="automation-grid">
+        <div class="automation-flows">
+          <div class="flow-card">
+            <div class="flow-header">
+              <span class="flow-num">01</span>
+              <h4>Smart Enquiry Handling</h4>
+            </div>
+            <p>Every tenant enquiry is responded to within minutes — 24 hours a day. Viewing slots are offered automatically and confirmed without any back-and-forth.</p>
+            <span class="flow-tag save">Saves 4–5 hrs/week</span>
+          </div>
+          <div class="flow-card">
+            <div class="flow-header">
+              <span class="flow-num">02</span>
+              <h4>Maintenance Tracking</h4>
+            </div>
+            <p>Requests are categorised by urgency the moment they're received. Emergencies are escalated immediately. Routine work is scheduled, tracked, and tenants are kept informed at every stage.</p>
+            <span class="flow-tag save">Saves 5–6 hrs/week</span>
+          </div>
+          <div class="flow-card">
+            <div class="flow-header">
+              <span class="flow-num">03</span>
+              <h4>Void Property Campaigns</h4>
+            </div>
+            <p>When a property becomes available, a targeted campaign goes out to matched registered tenants automatically. Average void period: 18 days.</p>
+            <span class="flow-tag save">Reduces void by avg. 8 days</span>
+          </div>
+        </div>
+        <div class="automation-right">
+          <span class="label">The Numbers</span>
+          <h3 style="font-family:var(--display);font-weight:900;font-size:2.4rem;text-transform:uppercase;color:var(--white);line-height:0.95;">LESS ADMIN.<br><em style="font-style:normal;color:var(--gold);">MORE FOCUS.</em></h3>
+          <p>Our automated systems handle the repetitive work so our team can focus on what actually requires human judgement — tenant relationships, landlord communication, and growing the portfolio.</p>
+          <div class="hours-saved">
+            <div class="hours-item"><div class="hours-n">12h</div><div class="hours-l">Admin saved weekly</div></div>
+            <div class="hours-item"><div class="hours-n">< 4m</div><div class="hours-l">Avg. enquiry response</div></div>
+            <div class="hours-item"><div class="hours-n">18</div><div class="hours-l">Days avg. void period</div></div>
+            <div class="hours-item"><div class="hours-n">96%</div><div class="hours-l">Maintenance resolved < 5 days</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPERTIES -->
+  <section class="properties-strip">
+    <div class="container">
+      <div class="props-header">
+        <div>
+          <span class="label">Available Now</span>
+          <h2 class="section-title">CURRENT<br><em>LISTINGS.</em></h2>
+        </div>
+        <a href="properties.html" class="btn-link">View All Properties →</a>
+      </div>
+      <div class="property-grid">
+
+        <div class="property-card">
+          <div class="property-img">
+            <div class="property-img-fallback" aria-hidden="true">E14</div>
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&auto=format&fit=crop&q=80" alt="Canary Wharf apartment" onerror="this.style.display='none'" loading="lazy" />
+            <div class="property-badge">Available Now</div>
+          </div>
+          <div class="property-info">
+            <div class="property-price">£2,400 <span>/ month</span></div>
+            <div class="property-addr">Harbour Quay, Canary Wharf, E14</div>
+            <div class="property-tags">
+              <span class="prop-tag">2 Bed</span>
+              <span class="prop-tag">2 Bath</span>
+              <span class="prop-tag">Concierge</span>
+              <span class="prop-tag">Parking</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card">
+          <div class="property-img">
+            <div class="property-img-fallback" aria-hidden="true">E1W</div>
+            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&auto=format&fit=crop&q=80" alt="Wapping apartment" onerror="this.style.display='none'" loading="lazy" />
+            <div class="property-badge">Available Now</div>
+          </div>
+          <div class="property-info">
+            <div class="property-price">£1,850 <span>/ month</span></div>
+            <div class="property-addr">Wapping High Street, E1W</div>
+            <div class="property-tags">
+              <span class="prop-tag">1 Bed</span>
+              <span class="prop-tag">1 Bath</span>
+              <span class="prop-tag">River Views</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card">
+          <div class="property-img">
+            <div class="property-img-fallback" aria-hidden="true">E15</div>
+            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&auto=format&fit=crop&q=80" alt="Stratford apartment" onerror="this.style.display='none'" loading="lazy" />
+            <div class="property-badge">Available 1 Feb</div>
+          </div>
+          <div class="property-info">
+            <div class="property-price">£1,650 <span>/ month</span></div>
+            <div class="property-addr">Olympic Village, Stratford, E15</div>
+            <div class="property-tags">
+              <span class="prop-tag">1 Bed</span>
+              <span class="prop-tag">1 Bath</span>
+              <span class="prop-tag">Gym</span>
+              <span class="prop-tag">Roof Terrace</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust-section">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-img">
+          <div class="trust-img-fallback" aria-hidden="true">SPM</div>
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&auto=format&fit=crop&q=85" alt="Skyline Property Management team" onerror="this.style.display='none'" loading="lazy" />
+          <div class="trust-badge">
+            <strong>140</strong>
+            <span>Properties<br>Managed</span>
+          </div>
+        </div>
+        <div>
+          <span class="label">Why Skyline</span>
+          <h2 class="section-title">LOCAL EXPERTS.<br><em>REAL</em> RESULTS.</h2>
+          <p style="margin-top:16px;">We've been managing properties in Canary Wharf and East London for six years. We know the market, we know the buildings, and we know what landlords and tenants in this area need.</p>
+          <div class="trust-points">
+            <div class="trust-point">
+              <div class="tp-icon" style="font-family:var(--display);font-weight:700;font-size:0.65rem;letter-spacing:0.1em;color:var(--gold);">RPT</div>
+              <div class="tp-text">
+                <h4>Transparent Reporting</h4>
+                <p>Monthly statements, live performance data, and no surprises on your invoice.</p>
+              </div>
+            </div>
+            <div class="trust-point">
+              <div class="tp-icon" style="font-family:var(--display);font-weight:700;font-size:0.65rem;letter-spacing:0.1em;color:var(--gold);">RSP</div>
+              <div class="tp-text">
+                <h4>Fast Response Times</h4>
+                <p>Tenant enquiries answered in under 4 minutes on average. Maintenance acknowledged within the hour.</p>
+              </div>
+            </div>
+            <div class="trust-point">
+              <div class="tp-icon" style="font-family:var(--display);font-weight:700;font-size:0.65rem;letter-spacing:0.1em;color:var(--gold);">TRK</div>
+              <div class="tp-text">
+                <h4>Proven Track Record</h4>
+                <p>96% occupancy rate across our portfolio. Average void period 18 days — well below the London average.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-inner">
+        <div>
+          <h2>READY TO HAND<br>YOUR PROPERTY <em>OVER?</em></h2>
+          <p>Talk to us about full management. We'll tell you exactly what we'll do, what it costs, and what you can expect.</p>
+        </div>
+        <a href="landlords.html" class="btn-primary" style="font-size:1.1rem;padding:16px 40px;">Get a Management Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">SKYLINE<span>.</span></div>
+          <p class="footer-desc">Residential lettings and property management across Canary Wharf and East London.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <a href="landlords.html">For Landlords</a>
+          <a href="tenants.html">For Tenants</a>
+          <a href="properties.html">Properties</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Areas</h5>
+          <a>Canary Wharf</a>
+          <a>Wapping</a>
+          <a>Stratford</a>
+          <a>Isle of Dogs</a>
+          <a>Limehouse</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a>12 Westferry Circus</a>
+          <a>Canary Wharf, E14 5AB</a>
+          <a href="tel:02012345678">020 1234 5678</a>
+          <a href="mailto:hello@skylinepm.co.uk">hello@skylinepm.co.uk</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Skyline Property Management Ltd. Registered in England & Wales. ARLA Propertymark member.</p>
+        <p>Website by <a href="https://contourdigital.co.uk">Contour Digital</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {}, { passive: true });
+  </script>
+</body>
+</html>

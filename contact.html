@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Skyline Property Management</title>
+  <meta name="description" content="Contact Skyline Property Management. 12 Westferry Circus, Canary Wharf. Landlord, tenant and maintenance enquiries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --navy:#0B1F3A; --navy-2:#122848; --navy-3:#1A3560; --navy-4:#243F72;
+      --gold:#C9A84C; --gold-dim:#A8882E; --white:#F8F9FC; --smoke:#E4E7EF;
+      --border:#DDE1EC; --mid:#6B7280; --dark:#1F2937;
+      --display:'DM Mono','Courier New',monospace;
+      --body:'Instrument Sans',system-ui,-apple-system,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--white);color:var(--dark);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+    p{color:var(--mid);line-height:1.7;}
+    img{display:block;max-width:100%;}
+    .container{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+    nav{position:fixed;inset:0 0 auto 0;z-index:200;padding:14px 0;background:rgba(11,31,58,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.15);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-family:var(--display);font-weight:500;font-size:1.3rem;letter-spacing:0.04em;color:var(--white);}
+    .logo span{color:var(--gold);}
+    .nav-links{display:flex;align-items:center;gap:32px;}
+    .nav-links a{font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgba(248,249,252,0.6);transition:color 0.2s;}
+    .nav-links a:hover{color:var(--white);}
+    .nav-links a.active{color:var(--gold);}
+    .btn-nav{font-family:var(--display);font-weight:500;font-size:0.88rem;letter-spacing:0.06em;background:var(--gold);color:var(--navy);padding:10px 22px;transition:background 0.2s;}
+    .btn-nav:hover{background:var(--gold-dim);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+    .hamburger span{width:22px;height:2px;background:var(--white);display:block;}
+    @media(max-width:860px){
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:24px 32px;gap:20px;border-top:1px solid var(--navy-3);}
+      .nav-links.open{display:flex;}
+      .hamburger{display:flex;}
+    }
+
+    .page-hero{padding:130px 0 72px;background:var(--navy);border-bottom:1px solid rgba(201,168,76,0.15);position:relative;overflow:hidden;}
+    .page-hero-ghost{position:absolute;right:-20px;bottom:-40px;font-family:var(--display);font-weight:500;font-size:clamp(100px,16vw,220px);color:transparent;-webkit-text-stroke:1px rgba(201,168,76,0.06);user-select:none;pointer-events:none;line-height:1;}
+    .label{font-family:var(--display);font-size:0.68rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;}
+    .page-title{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,6vw,5rem);color:var(--white);line-height:1.0;letter-spacing:-0.01em;}
+    .page-title em{font-style:normal;color:var(--gold);}
+    .section-title{font-family:var(--display);font-weight:500;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--dark);line-height:1.0;letter-spacing:-0.01em;margin-top:8px;}
+    .section-title em{font-style:normal;color:var(--gold);}
+
+    /* CONTACT MAIN */
+    .contact-section{padding:96px 0;}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:80px;align-items:start;}
+
+    /* INFO STACK */
+    .info-stack{display:flex;flex-direction:column;gap:1px;background:var(--border);}
+    .info-card{background:var(--white);padding:22px 24px;display:flex;gap:16px;align-items:flex-start;transition:background 0.2s;}
+    .info-card:hover{background:#F5F7FB;}
+    .info-marker{width:36px;height:36px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .info-marker span{font-family:var(--display);font-weight:500;font-size:0.6rem;letter-spacing:0.1em;color:var(--gold);}
+    .info-card h5{font-family:var(--body);font-weight:700;font-size:0.82rem;color:var(--dark);margin-bottom:3px;}
+    .info-card p,.info-card a{font-size:0.84rem;color:var(--mid);margin:0;line-height:1.6;}
+    .info-card a:hover{color:var(--gold);}
+
+    /* HOURS */
+    .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:1px;}
+    .hours-card{background:var(--white);padding:16px 18px;}
+    .hours-card.today{background:#F5F7FB;border-left:3px solid var(--gold);}
+    .hours-day{font-family:var(--display);font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+    .hours-time{font-family:var(--display);font-weight:500;font-size:1rem;color:var(--dark);letter-spacing:-0.01em;}
+    .hours-closed{font-family:var(--display);font-weight:500;font-size:1rem;color:var(--border);}
+
+    /* SEGMENTED FORMS */
+    .forms-section{background:#F5F7FB;border-top:1px solid var(--border);padding:96px 0;}
+    .form-tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:40px;}
+    .form-tab{font-family:var(--display);font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:12px 24px;border:none;background:none;cursor:pointer;color:var(--mid);border-bottom:2px solid transparent;margin-bottom:-2px;transition:color 0.2s,border-color 0.2s;}
+    .form-tab.active{color:var(--navy);border-bottom-color:var(--navy);}
+    .form-tab:hover{color:var(--dark);}
+    .form-panel{display:none;}
+    .form-panel.active{display:block;}
+    .form-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start;}
+    .form-group{margin-bottom:16px;}
+    .form-group label{display:block;font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--mid);margin-bottom:7px;}
+    .form-group input,.form-group select,.form-group textarea{width:100%;background:var(--white);border:1px solid var(--border);color:var(--dark);padding:12px 14px;font-family:var(--body);font-size:0.9rem;outline:none;transition:border-color 0.2s;}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
+    .form-group select option{background:var(--white);}
+    .form-group textarea{resize:vertical;min-height:110px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .btn-submit{width:100%;font-family:var(--display);font-weight:500;font-size:0.95rem;letter-spacing:0.06em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:15px;border:none;cursor:pointer;transition:background 0.2s;}
+    .btn-submit:hover{background:var(--navy-2);}
+    .note{font-size:0.75rem;text-align:center;margin-top:10px;color:var(--mid);}
+
+    /* MAP */
+    .map-wrap{width:100%;height:340px;overflow:hidden;position:relative;border-top:1px solid var(--border);}
+    .map-wrap iframe{width:100%;height:100%;display:block;border:none;filter:saturate(0.6) contrast(1.1);}
+    .map-label{position:absolute;bottom:20px;left:32px;background:var(--navy);color:var(--white);padding:10px 18px;}
+    .map-label strong{font-family:var(--display);font-size:0.82rem;display:block;}
+    .map-label span{font-family:var(--body);font-size:0.72rem;color:rgba(248,249,252,0.5);}
+
+    /* SHORTCUTS */
+    .shortcuts{background:var(--navy);padding:0;}
+    .shortcut-grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--navy-3);gap:1px;}
+    .shortcut{background:var(--navy-2);padding:32px 28px;display:block;transition:background 0.2s;}
+    .shortcut:hover{background:var(--navy-3);}
+    .shortcut .label{margin-bottom:6px;}
+    .shortcut h3{font-family:var(--display);font-weight:500;font-size:1.2rem;color:var(--white);letter-spacing:-0.01em;transition:color 0.2s;}
+    .shortcut:hover h3{color:var(--gold);}
+
+    footer{background:#07162A;padding:60px 0 26px;border-top:1px solid var(--navy-3);}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid var(--navy-3);margin-bottom:20px;}
+    .footer-logo{font-family:var(--display);font-weight:500;font-size:1.3rem;color:var(--white);margin-bottom:10px;}
+    .footer-logo span{color:var(--gold);}
+    .footer-desc{font-size:0.82rem;color:rgba(248,249,252,0.3);max-width:240px;}
+    .footer-col h5{font-family:var(--display);font-size:0.62rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(248,249,252,0.3);margin-bottom:14px;}
+    .footer-col a{display:block;font-size:0.84rem;color:rgba(248,249,252,0.5);margin-bottom:9px;transition:color 0.2s;}
+    .footer-col a:hover{color:var(--gold);}
+    .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+    .footer-bottom p{font-size:0.74rem;color:rgba(248,249,252,0.18);}
+    .footer-bottom a{color:rgba(248,249,252,0.35);transition:color 0.2s;}
+    .footer-bottom a:hover{color:var(--gold);}
+
+    @media(max-width:960px){
+      .contact-grid{grid-template-columns:1fr;gap:48px;}
+      .form-grid{grid-template-columns:1fr;gap:40px;}
+      .form-row{grid-template-columns:1fr;}
+      .shortcut-grid{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:540px){
+      .container{padding:0 20px;}
+      .hours-grid{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr;}
+      .map-label{left:20px;}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">SKYLINE<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="landlords.html">Landlords</a>
+        <a href="tenants.html">Tenants</a>
+        <a href="properties.html">Properties</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="landlords.html" class="btn-nav">Landlord Enquiry</a>
+      </div>
+      <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-ghost" aria-hidden="true">TALK</div>
+    <div class="container">
+      <span class="label">Contact</span>
+      <h1 class="page-title">Get in<br><em>touch.</em></h1>
+      <p style="max-width:480px;margin-top:20px;font-size:1rem;color:rgba(248,249,252,0.6);">Landlord enquiry, tenant question, or maintenance request — use the form below or call us directly.</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTACT -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <span class="label">Find Us</span>
+          <h2 class="section-title">Our<br><em>office.</em></h2>
+          <p style="margin-top:14px;margin-bottom:28px;">We're based on Westferry Circus in Canary Wharf. Walk-ins welcome during office hours — no appointment needed for general enquiries.</p>
+          <div class="info-stack">
+            <div class="info-card">
+              <div class="info-marker"><span>ADR</span></div>
+              <div>
+                <h5>Address</h5>
+                <p>12 Westferry Circus<br>Canary Wharf, London E14 4HD</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-marker"><span>TEL</span></div>
+              <div>
+                <h5>Phone</h5>
+                <a href="tel:02012345678">020 1234 5678</a>
+                <p style="margin-top:2px;font-size:0.76rem;">Emergency line available 24/7</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-marker"><span>MAL</span></div>
+              <div>
+                <h5>Email</h5>
+                <a href="mailto:hello@skylinepm.co.uk" style="color:var(--gold);">hello@skylinepm.co.uk</a>
+                <p style="margin-top:2px;font-size:0.76rem;">We reply within 4 hours on working days</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-marker"><span>TFL</span></div>
+              <div>
+                <h5>Getting Here</h5>
+                <p>2 min walk from Westferry DLR.<br>5 min walk from Canary Wharf Jubilee & Elizabeth lines.</p>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:24px;">
+            <span class="label">Office Hours</span>
+            <div class="hours-grid">
+              <div class="hours-card">
+                <div class="hours-day">Monday</div>
+                <div class="hours-time">09:00 — 18:00</div>
+              </div>
+              <div class="hours-card">
+                <div class="hours-day">Tuesday</div>
+                <div class="hours-time">09:00 — 18:00</div>
+              </div>
+              <div class="hours-card">
+                <div class="hours-day">Wednesday</div>
+                <div class="hours-time">09:00 — 18:00</div>
+              </div>
+              <div class="hours-card today">
+                <div class="hours-day">Thursday · Today</div>
+                <div class="hours-time">09:00 — 18:00</div>
+              </div>
+              <div class="hours-card">
+                <div class="hours-day">Friday</div>
+                <div class="hours-time">09:00 — 17:00</div>
+              </div>
+              <div class="hours-card">
+                <div class="hours-day">Saturday</div>
+                <div class="hours-time">10:00 — 14:00</div>
+              </div>
+              <div class="hours-card" style="grid-column:span 2;">
+                <div class="hours-day">Sunday</div>
+                <div class="hours-closed">Closed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEGMENTED FORMS -->
+        <div>
+          <span class="label">Send a Message</span>
+          <h2 class="section-title">What can we<br><em>help with?</em></h2>
+          <p style="margin-top:14px;margin-bottom:28px;">Select the right form below and we'll route your message to the right person.</p>
+          <div class="form-tabs">
+            <button class="form-tab active" onclick="switchTab('landlord', this)">Landlord Enquiry</button>
+            <button class="form-tab" onclick="switchTab('tenant', this)">Tenant / Viewing</button>
+            <button class="form-tab" onclick="switchTab('maintenance', this)">Maintenance</button>
+          </div>
+
+          <!-- Landlord form -->
+          <div class="form-panel active" id="panel-landlord">
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="First name" /></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Last name" /></div>
+            </div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" /></div>
+            <div class="form-group"><label>Phone</label><input type="tel" placeholder="07700 000 000" /></div>
+            <div class="form-group"><label>Property Address</label><input type="text" placeholder="Full address of property" /></div>
+            <div class="form-group">
+              <label>Enquiry Type</label>
+              <select>
+                <option value="">Select...</option>
+                <option>Free valuation request</option>
+                <option>Switching from another agent</option>
+                <option>New instruction</option>
+                <option>General question</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your property and what you're looking for..."></textarea></div>
+            <button class="btn-submit">Send Landlord Enquiry</button>
+            <p class="note">We reply within 4 hours on working days.</p>
+          </div>
+
+          <!-- Tenant form -->
+          <div class="form-panel" id="panel-tenant">
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="First name" /></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Last name" /></div>
+            </div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" /></div>
+            <div class="form-group"><label>Phone</label><input type="tel" placeholder="07700 000 000" /></div>
+            <div class="form-group">
+              <label>Enquiry Type</label>
+              <select>
+                <option value="">Select...</option>
+                <option>Book a viewing</option>
+                <option>Register requirements</option>
+                <option>Current tenancy question</option>
+                <option>Renewal enquiry</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Property of Interest (if applicable)</label><input type="text" placeholder="e.g. Harbour Quay E14 — or leave blank" /></div>
+            <div class="form-group"><label>Message</label><textarea placeholder="What you're looking for, any questions..."></textarea></div>
+            <button class="btn-submit">Send Tenant Enquiry</button>
+            <p class="note">We reply within 4 hours on working days.</p>
+          </div>
+
+          <!-- Maintenance form -->
+          <div class="form-panel" id="panel-maintenance">
+            <div style="background:rgba(220,38,38,0.06);border-left:3px solid #DC2626;padding:14px 16px;margin-bottom:20px;">
+              <p style="font-size:0.82rem;color:#DC2626;font-weight:600;margin:0;">For emergencies (gas leak, flooding, total heating failure) call <a href="tel:02012345678" style="color:#DC2626;text-decoration:underline;">020 1234 5678</a> immediately — do not use this form.</p>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="First name" /></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Last name" /></div>
+            </div>
+            <div class="form-group"><label>Your Property Address</label><input type="text" placeholder="Full address including flat number" /></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" /></div>
+            <div class="form-group"><label>Phone</label><input type="tel" placeholder="07700 000 000" /></div>
+            <div class="form-group">
+              <label>Issue Type</label>
+              <select>
+                <option value="">Select...</option>
+                <option>Plumbing</option>
+                <option>Heating / boiler</option>
+                <option>Electrical</option>
+                <option>Windows / doors</option>
+                <option>White goods / appliances</option>
+                <option>Cosmetic / decoration</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Description of Issue</label><textarea placeholder="Describe the problem in as much detail as possible. Photos can be sent to hello@skylinepm.co.uk"></textarea></div>
+            <button class="btn-submit">Submit Maintenance Request</button>
+            <p class="note">Acknowledged within 1 hour on working days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2483.8!2d-0.0242!3d51.5055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487602b06d6b7f81%3A0x2d4c7f0f1f0e2c5a!2sWestferry%20Circus%2C%20London%20E14!5e0!3m2!1sen!2suk!4v1700000000000"
+      allowfullscreen="" loading="lazy" title="Skyline PM office location">
+    </iframe>
+    <div class="map-label">
+      <strong>Skyline Property Management</strong>
+      <span>12 Westferry Circus, E14 4HD</span>
+    </div>
+  </div>
+
+  <!-- SHORTCUTS -->
+  <div class="shortcuts">
+    <div class="shortcut-grid">
+      <a href="landlords.html" class="shortcut">
+        <span class="label">For landlords</span>
+        <h3>Request a free valuation →</h3>
+      </a>
+      <a href="properties.html" class="shortcut">
+        <span class="label">For tenants</span>
+        <h3>Browse available properties →</h3>
+      </a>
+      <a href="about.html" class="shortcut">
+        <span class="label">Learn more</span>
+        <h3>About the Skyline team →</h3>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">SKYLINE<span>.</span></div>
+          <p class="footer-desc">Residential lettings and property management across Canary Wharf and East London.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <a href="landlords.html">For Landlords</a>
+          <a href="tenants.html">For Tenants</a>
+          <a href="properties.html">Properties</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Areas</h5>
+          <a>Canary Wharf</a>
+          <a>Wapping</a>
+          <a>Stratford</a>
+          <a>Isle of Dogs</a>
+          <a>Limehouse</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a>12 Westferry Circus</a>
+          <a>Canary Wharf, E14 4HD</a>
+          <a href="tel:02012345678">020 1234 5678</a>
+          <a href="mailto:hello@skylinepm.co.uk">hello@skylinepm.co.uk</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Skyline Property Management Ltd. Registered in England & Wales. ARLA Propertymark member.</p>
+        <p>Website by <a href="https://contourdigital.co.uk">Contour Digital</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.form-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + id).classList.add('active');
+    }
+  </script>
+</body>
+</html>
